@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Canadian GST/HST/PST/QST sales tax calculator for all 13 provinces and territories. Calculate tax on purchases or reverse-calculate pre-tax amounts. Accurate 2025 rates.">
+    <meta name="keywords" content="GST calculator, HST calculator, PST calculator, QST calculator, Canadian sales tax, province tax rates, input tax credit, small supplier, GST/HST credit, reverse tax calculator, Canada tax 2025">
+    <meta name="author" content="DarnOsint">
+    <title>Canadian GST/HST Calculator 2025 | Free Sales Tax Calculator by Province</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Canadian GST/HST Calculator</h1>
+            <p class="subtitle">Free sales tax calculator for all provinces &amp; territories &mdash; 2025 rates</p>
+        </header>
+
+        <main>
+            <section class="calculator" aria-label="Tax Calculator">
+                <div class="form-group">
+                    <label for="province">Province / Territory</label>
+                    <select id="province">
+                        <option value="AB">Alberta (AB)</option>
+                        <option value="BC">British Columbia (BC)</option>
+                        <option value="MB">Manitoba (MB)</option>
+                        <option value="NB">New Brunswick (NB)</option>
+                        <option value="NL">Newfoundland and Labrador (NL)</option>
+                        <option value="NT">Northwest Territories (NT)</option>
+                        <option value="NS">Nova Scotia (NS)</option>
+                        <option value="NU">Nunavut (NU)</option>
+                        <option value="ON" selected>Ontario (ON)</option>
+                        <option value="PE">Prince Edward Island (PE)</option>
+                        <option value="QC">Quebec (QC)</option>
+                        <option value="SK">Saskatchewan (SK)</option>
+                        <option value="YT">Yukon (YT)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount ($)</label>
+                    <input type="number" id="amount" placeholder="Enter amount" min="0" step="0.01" inputmode="decimal">
+                </div>
+
+                <div class="form-group">
+                    <label for="calc-direction">Calculation Type</label>
+                    <select id="calc-direction">
+                        <option value="forward">Amount before tax (add tax)</option>
+                        <option value="reverse">Amount after tax (find pre-tax price)</option>
+                    </select>
+                </div>
+
+                <button id="calculate-btn" type="button">Calculate</button>
+
+                <div id="results" class="results hidden">
+                    <h2>Tax Breakdown</h2>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <span class="result-label">Pre-tax Amount</span>
+                            <span class="result-value" id="result-pretax">$0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label" id="label-gst">GST (5%)</span>
+                            <span class="result-value" id="result-gst">$0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label" id="label-pst">PST / HST</span>
+                            <span class="result-value" id="result-pst">$0.00</span>
+                        </div>
+                        <div class="result-item highlight">
+                            <span class="result-label">Total Tax</span>
+                            <span class="result-value" id="result-total-tax">$0.00</span>
+                        </div>
+                        <div class="result-item highlight-total">
+                            <span class="result-label">Total with Tax</span>
+                            <span class="result-value" id="result-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="comparison" aria-label="Province Comparison Table">
+                <h2>Tax Rates by Province &amp; Territory</h2>
+                <div class="table-wrapper">
+                    <table id="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Province / Territory</th>
+                                <th>GST</th>
+                                <th>PST / HST / QST</th>
+                                <th>Combined Rate</th>
+                                <th id="comparison-amount-header" class="hidden">Tax on Amount</th>
+                                <th id="comparison-total-header" class="hidden">Total with Tax</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-body">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 DarnOsint &mdash; <a href="https://github.com/DarnOsint/canada-gst-hst-calculator" target="_blank" rel="noopener">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
